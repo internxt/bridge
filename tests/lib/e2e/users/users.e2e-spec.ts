@@ -152,7 +152,6 @@ describe('Bridge E2E Tests', () => {
 
       it.each([
         ['/deactivations', 'get'],
-        ['/deactivationStripe', 'get'],
         ['/v2/users/confirm-deactivate', 'delete'],
       ] as const)('When confirming on %s and the user has the deactivation disabled, then it fails and the user is kept', async (path, method) => {
         const { user, token } = await createUserPendingDeactivation()
