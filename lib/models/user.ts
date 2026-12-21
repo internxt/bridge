@@ -8,7 +8,7 @@ import {
 
 import { isValidEmail } from "./utils";
 
-const errors = require("storj-service-error-types");
+const errors = require("../server/error-types");
 const activator = require("hat").rack(256);
 
 interface IBytesTracker {

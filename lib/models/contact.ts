@@ -1,6 +1,6 @@
 import { Schema, Connection } from "mongoose";
 
-const errors = require("storj-service-error-types");
+const errors = require("../server/error-types");
 
 interface IContact {
     _id: string;
