@@ -6,11 +6,10 @@ import {
     version as uuidVersion,
 } from "uuid";
 
+import { isValidEmail } from "./utils";
+
 const errors = require("storj-service-error-types");
 const activator = require("hat").rack(256);
-// NB: emails must conform to RFC 3969 (https://tools.ietf.org/html/rfc3696)
-const isValidEmail = (email: string): boolean =>
-    /^(.{1,64}@.{1,255}|.{1,255}@heroku\.storj\.io)$/.test(email);
 
 interface IBytesTracker {
     lastHourStarted?: Date;
