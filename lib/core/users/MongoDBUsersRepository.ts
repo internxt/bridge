@@ -76,7 +76,7 @@ export class MongoDBUsersRepository implements UsersRepository {
   async create(data: CreateUserData): Promise<BasicUser> {
     const createdUser = await this.userModel.create(data);
 
-    // TODO: Change storage-models to insert only, avoiding updates.
+    // TODO: Change the User model (lib/models/user.ts) to insert only, avoiding updates.
     await this.userModel.updateOne(
       { _id: createdUser.id },
       {

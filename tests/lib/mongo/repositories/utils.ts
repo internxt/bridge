@@ -1,5 +1,5 @@
 import Config from '../../../../lib/config';
-const Storage = require('storj-service-storage-models') as any;
+const Database = require('../../../../lib/models/database');
 
 export function setupAndValidateStorageForFixtures() {
   if (!process.env.DATABASE_URI) {
@@ -22,7 +22,7 @@ export function setupAndValidateStorageForFixtures() {
     storage: { mongoUrl: string; mongoOpts: any };
   };
 
-  const storage = new Storage(
+  const storage = new Database(
     process.env.DATABASE_URI,
     internalConfig.storage.mongoOpts
   );

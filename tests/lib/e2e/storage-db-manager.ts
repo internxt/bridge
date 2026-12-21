@@ -35,17 +35,14 @@ export class StorageDbManager {
 
         this.connection = mongooseInstance.connection;
 
-        const externalModelFactories = require('storj-service-storage-models/lib/models');
-        const localModelFactories = require('../../../lib/models/database').localModels;
+        const modelFactories = require('../../../lib/models/database').models;
 
-        const allModelFactories = { ...externalModelFactories, ...localModelFactories };
-
-        Object.keys(allModelFactories).forEach(modelName => {
+        Object.keys(modelFactories).forEach(modelName => {
             if (!this.models) {
                 this.models = {} as Models;
             }
 
-            (this.models as any)[modelName] = allModelFactories[modelName](this.connection);
+            (this.models as any)[modelName] = modelFactories[modelName](this.connection);
         });
     }
 
@@ -69,16 +66,8 @@ interface Models {
     Frame: Model<any>;
     Pointer: Model<any>;
     Shard: Model<any>;
-    Credit: Model<any>;
-    Debit: Model<any>;
     Mirror: Model<any>;
-    ExchangeReport: Model<any>;
-    PaymentProcessor: Model<any>;
-    FullAudit: Model<any>;
-    Marketing: Model<any>;
-    Referral: Model<any>;
-    StorageEvent: Model<any>;
-    Partner: Model<any>;
     Upload: Model<any>;
     BucketEntryShard: Model<any>;
+    FileState: Model<any>;
 }
