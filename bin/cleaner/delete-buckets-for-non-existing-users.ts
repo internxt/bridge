@@ -14,7 +14,7 @@ import {
   driveRepository,
 } from './database';
 
-const Storage = require('storj-service-storage-models') as any;
+const Database = require('../../lib/models/database');
 
 loadEnv();
 
@@ -77,7 +77,7 @@ const networkQueue = new NetworkMessageQueue({
 const config = new Config(process.env.NODE_ENV, program.config, '') as {
   storage: { mongoUrl: string; mongoOpts: any };
 };
-const storage = new Storage(
+const storage = new Database(
   program.mongourl || config.storage.mongoUrl,
   config.storage.mongoOpts
 );

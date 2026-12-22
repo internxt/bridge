@@ -17,7 +17,7 @@ import Config from '../../lib/config';
 
 loadEnv();
 
-const Storage = require('storj-service-storage-models') as any;
+const Database = require('../../lib/models/database');
 
 // Example:
 // node bin/cleaner/delete-unreferenced-files.js \
@@ -76,7 +76,7 @@ const config = new Config(process.env.NODE_ENV, program.config, '') as {
 console.log('program.mongourl', config.storage.mongoUrl);
 console.log('program.dburl', program.dburl);
 
-const storage = new Storage(
+const storage = new Database(
   mongourl || config.storage.mongoUrl,
   config.storage.mongoOpts,
   null

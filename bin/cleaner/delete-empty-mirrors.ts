@@ -7,7 +7,7 @@ import Config from '../../lib/config';
 import { iterateOverCursor } from './database';
 import { config as loadEnv } from 'dotenv';
 
-const Storage = require('storj-service-storage-models') as any;
+const Database = require('../../lib/models/database');
 
 loadEnv();
 
@@ -42,7 +42,7 @@ if (program.lastMirror) {
 const config = new Config(process.env.NODE_ENV, program.config, '') as {
   storage: { mongoUrl: string; mongoOpts: any };
 };
-const storage = new Storage(
+const storage = new Database(
   mongourl || config.storage.mongoUrl,
   config.storage.mongoOpts
 );

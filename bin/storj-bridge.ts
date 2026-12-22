@@ -2,6 +2,7 @@
 
 'use strict';
 
+require('dotenv').config();
 const program = require('commander');
 const Config = require('../lib/config');
 const Engine = require('../lib/engine');

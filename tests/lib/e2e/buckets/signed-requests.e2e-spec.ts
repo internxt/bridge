@@ -31,10 +31,10 @@ describe('Signed requests e2e tests', () => {
       activated: true,
     });
 
-    await new Promise((resolve, reject) => {
-      PublicKey.create(legacyUser, keyPair.getPublicKey(), (err: Error, publicKey: unknown) =>
-        err ? reject(err) : resolve(publicKey),
-      );
+    await PublicKey.collection.insertOne({
+      _id: keyPair.getPublicKey(),
+      user: legacyUser._id,
+      label: '',
     });
 
     await Bucket.collection.insertOne({

@@ -3,7 +3,8 @@
 'use strict';
 
 const program = require('commander');
-const Storage = require('storj-service-storage-models');
+require('dotenv').config();
+const Database = require('../lib/models/database');
 const mongoose = require('mongoose');
 const { eachLimit } = require('async');
 const Config = require('../lib/config');
@@ -32,7 +33,7 @@ if (program.lastMirror) {
 }
 
 const config = new Config(process.env.NODE_ENV, program.config);
-const storage = new Storage(
+const storage = new Database(
   mongourl || config.storage.mongoUrl,
   config.storage.mongoOpts
 );

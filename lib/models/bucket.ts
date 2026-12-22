@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import { Schema, Document, Connection, Types } from "mongoose";
 import { validate as uuidValidate, version as uuidVersion } from "uuid";
-const errors = require("storj-service-error-types");
+const errors = require("../server/error-types");
 
 interface IBucket extends Document {
     storage: number;
