@@ -2,7 +2,6 @@ import { Schema, Connection, Types } from "mongoose";
 import { isHexaString } from "./utils";
 
 const ms = require("ms");
-const mimetypes = require("mime-db");
 
 const isValidIndex = (index?: string): boolean =>
     index ? index.length === 64 && isHexaString(index) : true;
@@ -33,7 +32,6 @@ const BucketEntrySchema = new Schema<IBucketEntry>({
     bucket: { type: Schema.Types.ObjectId, ref: "Bucket" },
     mimetype: {
         type: String,
-        enum: Object.keys(mimetypes),
         default: "application/octet-stream",
         required: true,
     },
