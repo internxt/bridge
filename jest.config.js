@@ -6,8 +6,5 @@ module.exports = {
   collectCoverageFrom: [
     './lib/core/**',
     './lib/server/**'
-  ],
-  modulePathIgnorePatterns: [
-    'mongo',
   ]
 };

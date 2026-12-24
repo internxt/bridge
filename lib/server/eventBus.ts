@@ -3,8 +3,6 @@ import { Logger } from 'winston';
 import { Notifications } from './notifications';
 import { User } from '../core/users/User';
 
-const { trackUserActivated } = require('../analytics');
-
 export enum EventBusEvents {
   UserCreationStarts = 'user-creation-starts',
   UserCreationEnds = 'user-creation-ends',
@@ -49,8 +47,6 @@ export class EventBus extends EventEmitter {
       EventBusEvents.UserCreationEnds,
       (payload: UserCreationEndsPayload) => {
         logger.info('User %s has been created', payload.email);
-
-        trackUserActivated(payload.uuid, payload.email);
       }
     );
 
