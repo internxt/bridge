@@ -15,7 +15,7 @@ export class HTTPUsersController {
     private logger: Logger
   ) {}
 
-  async destroyUser(req: Request<{ token?: string }, {}, {}, { redirect?: string }>, res: Response) {
+  async destroyUser(req: Request<{ token?: string }>, res: Response) {
     const { token } = req.params;
 
     if (!token) {
@@ -27,11 +27,7 @@ export class HTTPUsersController {
 
       this.logger.info('User %s destroyed succesfully', user.id);
    
-      if (req.query.redirect) {
-        return res.redirect(req.query.redirect);
-      } else {
-        res.status(200).send({ message: 'Deleted' });
-      }
+      res.status(200).send({ message: 'Deleted' });
     } catch (err) {
       if (err instanceof UserNotFoundError) {
         return res.status(404).send({ error: err.message });
