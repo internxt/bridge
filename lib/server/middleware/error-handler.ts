@@ -3,6 +3,7 @@
  */
 
 import { ErrorRequestHandler } from 'express';
+import { HTTPError } from '../error-types';
 
 interface Logger {
   error: (message: string, ...args: unknown[]) => void;
@@ -17,8 +18,7 @@ function ErrorHandlerFactory(options: { logger?: Logger }): ErrorRequestHandler 
         return next(err);
       }
 
-      const isErrorStatus = Number.isInteger(err.code) && err.code >= 400;
-      const statusCode = isErrorStatus ? (err.code > 500 ? 400 : err.code) : 500;
+      const statusCode = err instanceof HTTPError ? err.statusCode : 500;
       if (statusCode >= 500) {
         log.error('request error: %s', err.message);
         log.error(err.stack);

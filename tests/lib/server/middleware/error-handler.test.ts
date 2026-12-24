@@ -1,4 +1,5 @@
 import { ErrorHandlerFactory } from '../../../../lib/server/middleware/error-handler';
+import { NotFoundError, ServiceUnavailableError } from '../../../../lib/server/error-types';
 
 const handle = (err: unknown, headersSent = false) => {
   const res: any = { headersSent, status: jest.fn().mockReturnThis(), send: jest.fn() };
@@ -11,13 +12,11 @@ const handle = (err: unknown, headersSent = false) => {
 
 describe('Error handler middleware', () => {
   it.each([
-    ['an HTTP status', 404, 404],
-    ['a network error', 'ECONNRESET', 500],
-    ['a database error', 11000, 400],
-    ['below the HTTP range', 50, 500],
-    ['missing', undefined, 500],
-  ])('When the error code is %s, then it responds with a valid status', (_, code, expected) => {
-    const { res } = handle(Object.assign(new Error('failed'), { code }));
+    ['an HTTP error', 404, NotFoundError()],
+    ['an HTTP error above 500', 503, ServiceUnavailableError()],
+    ['a database error', 500, Object.assign(new Error('failed'), { code: 50 })],
+  ])('When the error is %s, then it responds with status %i', (_, expected, err) => {
+    const { res } = handle(err);
 
     expect(res.status).toHaveBeenCalledWith(expected);
   });
