@@ -43,6 +43,9 @@ export function requestLogger(req: Request, res: Response, next: NextFunction): 
 }
 
 export function unexpectedErrorLogger(err: Error, req: Request, res: Response, next: NextFunction): void {
-  log.error(`${req.method} ${req.originalUrl} [UNEXPECTED_ERROR] ${err.message}`, err.stack);
-  next(err);
+  // The context is lost in some async callbacks, restore it to keep the request id in the logs
+  requestContextStore.run(res.locals.requestContext, () => {
+    log.error(`${req.method} ${req.originalUrl} [UNEXPECTED_ERROR] ${err.message}`, { stack: err.stack });
+    next(err);
+  });
 }

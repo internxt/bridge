@@ -13,7 +13,7 @@ function ErrorHandlerFactory(options: { logger?: Logger }): ErrorRequestHandler 
 
   return function errorhandler(err, req, res, next) {
     if (err) {
-      const statusCode = err.code ? (err.code > 500 ? 400 : err.code) : 500;
+      const statusCode = Number.isInteger(err.code) ? (err.code > 500 ? 400 : err.code) : 500;
       if (statusCode >= 500) {
         log.error('request error: %s', err.message);
         log.error(err.stack);

@@ -124,7 +124,41 @@ describe('Bridge E2E Tests', () => {
       })
     })
 
+    describe('Activating a user', () => {
+
+      it.each([
+        ['its email', (email: string) => email],
+        ['a database operator', (email: string) => ({ $regex: `^${email}` })],
+      ])('When requesting the activation of a non activated user with %s, then it is not found', async (_, getEmail) => {
+        const user = await createTestUser({ user: generateTestUserData() })
+        await setUserFields(user.id, { activated: false })
+
+        const response = await testServer.post('/activations').send({ email: getEmail(user.email) })
+
+        expect(response.status).toBe(404)
+        expect(JSON.stringify(response.body)).not.toContain(user.email)
+      })
+
+      it('When confirming an activation with a redirect, then it is not found', async () => {
+        const response = await testServer.get('/activations/token?redirect=https://drive.internxt.com')
+
+        expect(response.status).toBe(404)
+      })
+    })
+
     describe('Confirming a user deactivation', () => {
+
+      it.each([
+        ['/deactivations', 'get'],
+        ['/v2/users/confirm-deactivate', 'delete'],
+      ] as const)('When confirming on %s with a redirect, then it is not followed', async (path, method) => {
+        const { token } = await createUserPendingDeactivation()
+
+        const response = await testServer[method](`${path}/${token}?redirect=https://example.com`)
+
+        expect(response.status).toBe(200)
+        expect(response.headers.location).toBeUndefined()
+      })
 
       it.each([
         ['/deactivations', 'get'],

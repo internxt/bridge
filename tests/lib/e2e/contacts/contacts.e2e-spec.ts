@@ -168,6 +168,30 @@ describe("Bridge E2E Tests", () => {
             });
         });
 
+        describe("Updating a node", () => {
+            it.each([
+                ["has no port", {}],
+                ["has an invalid port", { address: "node.example", port: "abc" }],
+                ["has a database operator as address", { address: { $where: "1" }, port: 8000 }],
+            ])("When the update %s, then it should fail", async (_, body) => {
+                const requestData = getFarmerBridgeRequestObject(
+                    new KeyPair(privateKey),
+                    `http://127.0.0.1:${actualPort}`,
+                    "PATCH",
+                    "/contacts/any",
+                    {},
+                    body
+                );
+
+                const response = await testServer
+                    .patch("/contacts/any")
+                    .set(requestData.headers)
+                    .send(requestData.data);
+
+                expect(response.status).toBe(500);
+            });
+        });
+
         describe("Node Registration", () => {
             it("When a correct proofOfWork is sent and a node is registered, then the node should be stored", async () => {
                 const nodeAddress = "https://network";
