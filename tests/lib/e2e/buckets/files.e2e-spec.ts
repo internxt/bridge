@@ -851,6 +851,25 @@ describe('Bridge E2E Tests', () => {
           shards: [{ index: 0, hash: fileHash, url: expect.any(String), }]
         })
       })
+
+      it('When requesting a missing file using a token and a null body, then it should not be found', async () => {
+        const { body: { id: bucketId } } = await testServer
+          .post('/buckets')
+          .set('Authorization', getAuth(testUser))
+
+        const { body: { token } } = await testServer.post(`/buckets/${bucketId}/tokens`)
+          .set('Authorization', getAuth(testUser))
+          .send({ operation: 'PULL' })
+
+        const missingFileId = crypto.randomBytes(12).toString('hex')
+
+        const response = await testServer.get(`/buckets/${bucketId}/files/${missingFileId}/info`)
+          .set('x-token', token)
+          .set('Content-Type', 'application/json')
+          .send('null')
+
+        expect(response.status).toBe(404)
+      })
     })
   })
 });
