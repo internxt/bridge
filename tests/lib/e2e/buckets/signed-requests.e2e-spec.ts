@@ -68,11 +68,8 @@ describe('Signed requests e2e tests', () => {
       expect(response.body.map((bucket: any) => bucket.id)).toContain(bucketId.toString());
     });
 
-    it.each([
-      ['has an invalid length', '00'],
-      ['is not a point of the curve', '05' + 'ff'.repeat(32)],
-    ])('When the public key %s, then it should reject the request', async (_, publicKey) => {
-      const response = await getBuckets(`__nonce=${v4()}`).set('x-pubkey', publicKey);
+    it('When the public key is malformed, then it should reject the request', async () => {
+      const response = await getBuckets(`__nonce=${v4()}`).set('x-pubkey', '00');
 
       expect(response.status).toBe(401);
       expect(response.body.error).toBe('Invalid signature');

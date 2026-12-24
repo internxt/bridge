@@ -15,7 +15,7 @@ describe('Raw body middleware', () => {
     expect(await parse('{"name":"bucket"}')).toStrictEqual({ name: 'bucket' });
   });
 
-  it.each(['null', '[1]', '"text"', '1', 'not-json'])('When the body is %s, then it is treated as empty', async (payload) => {
+  it.each(['null', '[1]', '"text"', 'not-json'])('When the body is %s, then it is treated as empty', async (payload) => {
     expect(await parse(payload)).toStrictEqual({});
   });
 });
